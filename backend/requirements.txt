@@ -1,0 +1,16 @@
+Django & API
+django
+djangorestframework
+django-cors-headers
+python-dotenv
+
+Database Connector
+mysql-connector-python
+
+Web Scraping & Video
+requests
+beautifulsoup4
+yt-dlp
+
+AI Integration
+google-generativeai

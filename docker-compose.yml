@@ -1,0 +1,39 @@
+services:
+  web:
+    build: ./backend
+    command: >
+      sh -c "
+        while ! nc -z db 3306; do
+          sleep 0.1;
+        done;
+        python manage.py migrate;
+        python manage.py runserver 0.0.0.0:8000;
+      "
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_SECRET_KEY: 'your-super-secret-django-key-goes-here'
+      DEBUG: 'True'
+      MYSQL_DATABASE: 'course_builder'
+      MYSQL_USER: 'course_builder_user'
+      MYSQL_PASSWORD: 'nikhil2552005'
+      GOOGLE_API_KEY: 'AIzaSyBiAglRuDEcGKrJgzLZA2jxN9rpqd9SHCY'
+      # --- ADD YOUR SERPER API KEY BELOW ---
+      SERPER_API_KEY: 'c9eafa8d0cfde7e05f98229e72e8c2bb30bfbeef'
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    volumes:
+      - mysql_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 'nikhil2552005'
+      MYSQL_DATABASE: 'course_builder'
+      MYSQL_USER: 'course_builder_user'
+      MYSQL_PASSWORD: 'nikhil2552005'
+
+volumes:
+  mysql_data:
